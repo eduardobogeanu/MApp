@@ -1,0 +1,35 @@
+1. models.py: CE date avem
+
+Rol: definește tipurile de date ale aplicației și regulile de validare. Toate celelalte fișiere lucrează cu obiectele de aici.
+
+
+2. services.py: CE calculăm
+
+Rol: toată logica aplicației. Funcțiile sunt pure: primesc liste, întorc rezultate, nu citesc fișiere și nu folosesc Streamlit. De aceea se testează ușor și ar merge cu orice altă interfață.
+
+
+3. storage.py: UNDE salvăm
+
+Rol: singurul modul care citește și scrie pe disc (fișiere JSON în data/), plus exportul.
+
+
+4. seed_data.py: datele demonstrative
+
+Rol: generează date realiste, ca aplicația să arate „plină” de la prima rulare.
+
+
+5. main.py și app.py: pornirea
+main.py	  missing_packages()	verifică cu importlib.util.find_spec ce pachete lipsesc
+main.py	  main()	        pornește python -m streamlit run app.py prin subprocess.run și tratează Ctrl+C
+app.py	  main()	        la fiecare interacțiune: încarcă datele → desenează bara laterală → apelează pagina aleasă din dicționarul PAGES
+
+6. tests/test_app.py: testele automate
+
+Rol: 18 teste cu unittest (din biblioteca standard), grupate pe clase:
+
+ModelValidationTests	obiectele valide se creează; sumele negative, categoriile greșite și datele invalide sunt respinse; to_dict și from_dict dau înapoi același obiect
+PeriodTests	limitele perioadelor (inclusiv februarie în an bisect și „luna trecută” în ianuarie), elapsed_days
+CalculationTests	totaluri, filtre, căutare, calorii, current_streak, CRUD (inclusiv că lista originală nu e modificată)
+StorageTests	prima rulare creează datele demo, salvare și citire, înregistrări invalide sărite, fișier corupt păstrat ca backup, export CSV
+
+

@@ -1,0 +1,6 @@
+cd C:\Users\LiviuBeos\Desktop\MApp
+python -m venv .venv
+.venv\Scripts\activate            # Windows  (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt   # streamlit, pandas, plotly – nimic altceva
+python main.py                    # se deschide în browser la http://localhost:8501
+python -m unittest -v             # testele
